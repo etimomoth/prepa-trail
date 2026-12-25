@@ -1,0 +1,4 @@
+# Photos des fabricants : usage privé uniquement, jamais dans ce dépôt public
+assets/photos/
+# HTML générés (ils embarquent ces photos)
+livrables/

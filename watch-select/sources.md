@@ -17,13 +17,12 @@ Les valeurs marquées « à vérifier » dans l'application relèvent de connais
 
 - [Garmin France, fiche Forerunner 965](https://www.garmin.com/fr-FR/p/886725/) (fabricant)
 - [DC Rainmaker, test Forerunner 970](https://www.dcrainmaker.com/2025/06/garmin-forerunner-970-in-depth-review-brillance.html) (test indépendant)
+- [Android Authority, test Forerunner 965](https://www.androidauthority.com/garmin-forerunner-965-review-3319135/) (test indépendant)
 - [Montre Cardio GPS, test Forerunner 965](https://www.montre-cardio-gps.fr/test-garmin-forerunner-965-la-meilleure-montre-gps-tout-simplement/) (test indépendant)
 - [Sport Passion, test Forerunner 965](https://www.sport-passion.fr/test-materiel/test-de-la-garmin-forerunner-965.php) (test indépendant)
 - [Run Évasion, test Forerunner 965](https://run-evasion.fr/test/garmin-forerunner-965/) (test indépendant)
 - [The Running Collective, prix Forerunner 965](https://app.therunningcollective.fr/product/garmin-forerunner-965) (prix)
 - [i-Run, Forerunner 965](https://www.i-run.fr/garmin/garmin-forerunner/garmin-forerunner-965.html) (prix)
-
-Champs « à vérifier » : aod.
 
 Offres : 4 marchands suivis 469 € (Neuf, 8 déc. 2026) ; i-Run 429 € (Neuf, extrait non daté) ; Garmin France 599.99 € (Neuf, en stock, page ouverte le 25 déc. 2026).
 
@@ -109,6 +108,25 @@ Champs « à vérifier » : days, aod, baro, power, ready, hrv, plans, tri, spot
 
 Offres : leDénicheur, meilleure offre 370.7 € (Neuf, extrait non daté) ; Ekosport via leDénicheur 398.9 € (Neuf, en stock, extrait non daté) ; Hardloop via leDénicheur 399 € (Neuf, extrait non daté).
 
+## Suunto Race 2
+
+- [Suunto, Race 2 All Black](https://us.suunto.com/products/suunto-race-2-all-black) (fabricant)
+- [Gadgets & Wearables, fiche Race 2](https://gadgetsandwearables.com/technical-specs/suunto-race-2/) (fiche technique)
+- [the5krunner, fiche Race 2](https://the5krunner.com/specs/suunto/race-2/) (fiche technique)
+- [Smart Wrist Vault, test Race 2](https://smartwristvault.com/suunto-race-2-review/) (test indépendant)
+- [Suunto, liste des sports](https://www.suunto.com/sports/News-Articles-container-page/your-suunto-is-ready-for-any-sport/) (fabricant)
+- [Tom's Guide, test Race 2](https://www.tomsguide.com/wellness/smartwatches/suunto-race-2-review) (test indépendant)
+- [the5krunner, test Race 2](https://the5krunner.com/2025/08/28/suunto-race-2-review/) (test indépendant)
+- [DC Rainmaker, test Race 2](https://www.dcrainmaker.com/2025/08/suunto-race-2-in-depth-review-finally-accurate.html) (test indépendant)
+- [Wareable, test Race 2](https://www.wareable.com/sport/suunto-race-2-review) (test indépendant)
+- [Runnea, prix Race 2](https://www.runnea.fr/montres-gps-et-cardio/suunto/race-2/1059406/prix/toutes/) (prix)
+- [MeNow, Race S ou Race 2](https://www.menow.fr/suunto-race-s-race-2-comparatif-autonomie-course/) (prix)
+- [leDénicheur, Race 2 Titanium](https://ledenicheur.fr/product.php?p=15315623) (prix)
+
+Champs « à vérifier » : climb, power, ready, hrv, plans, tri, ecg.
+
+Offres : Runnea, meilleure offre, acier 474.05 € (Neuf, extrait non daté) ; i-Run, acier All Black 499 € (Neuf, en stock, 23 nov. 2026) ; leDénicheur, titane 589.9 € (Neuf, extrait non daté).
+
 ## Suunto Race S
 
 - [Suunto, Race S All Black](https://www.suunto.com/Products/sports-watches/suunto-race-s/suunto-race-s-all-black/) (fabricant)
@@ -177,6 +195,7 @@ Offres : 1 marchand suivi 299 € (Neuf, 7 déc. 2026) ; Ekosport via Runnea 349
 - [COROS, mode Padel](https://support.coros.com/hc/en-us/articles/41481876635540-Padel) (fabricant)
 - [Tom's Guide, test Pace 4 Pro](https://www.tomsguide.com/wellness/smartwatches/coros-pace-4-pro-review) (test indépendant)
 - [DC Rainmaker, test Pace 4 Pro](https://www.dcrainmaker.com/2026/10/coros-pace-4-pro-in-depth-review.html) (test indépendant)
+- [Mountaineer Journey, test Pace 4 Pro](https://mountaineerjourney.com/blog/coros-pace-4-pro-review) (test indépendant)
 - [leDénicheur, Pace 4 Pro](https://ledenicheur.fr/product.php?p=18216137) (prix)
 
 Champs « à vérifier » : climb.
@@ -229,7 +248,6 @@ Offres : Runnea, meilleure offre noire 415.85 € (Neuf, extrait non daté) ; 12
 
 ## Hors budget
 
-- Suunto Race 2 : 474,05 €, [Runnea, prix Race 2](https://www.runnea.fr/montres-gps-et-cardio/suunto/race-2/1059406/prix/toutes/)
 - Suunto Race 3S : 499 €, [DC Rainmaker, test Race 3S](https://www.dcrainmaker.com/2026/10/suunto-race-3s-in-depth-review-upgrade.html)
 - Garmin Epix Pro Gen 2 Sapphire : 499 €, [The Running Collective, prix Epix Pro 51 mm](https://app.therunningcollective.fr/product/garmin-epix-pro-gen-2-sapphire-51mm)
 - Garmin Forerunner 970 : 679,99 €, [Garmin France, offres de fin d'année 2026](https://www.garmin.com/fr-FR/c/promotions/holiday-sale-emea/?FILTER_FEATURE_GIFTONSALEEMEA=true)

@@ -1,8 +1,8 @@
 # Rapport de test, 25 décembre 2026
 
 ## Automatisé, réussi
-- 12 tests unitaires : pondération, donnée inconnue exclue, statut budgétaire, cohérence de la recommandation.
-- 1 676 vérifications de parcours sur 6 formats : 375×812, 390×844, 393×852, 430×932, 768×1024, 1440×900. Réseau coupé. Navigation, filtres, comparateur, classement, galerie, zoom, photo locale, présentation, stockage bloqué, absence d'erreur JavaScript et de débordement horizontal.
+- 13 tests unitaires : pondération, donnée inconnue exclue, statut budgétaire, cohérence de la recommandation.
+- 1 796 vérifications de parcours sur 6 formats : 375×812, 390×844, 393×852, 430×932, 768×1024, 1440×900. Réseau coupé. Navigation, filtres, comparateur, classement, galerie, zoom, photo locale, présentation, stockage bloqué, absence d'erreur JavaScript et de débordement horizontal.
 - Comparateur à 4 montres : aucun mot coupé à 375 et 393 px, sur 3 combinaisons.
 
 ## Inspecté à l'œil, sur captures
@@ -18,5 +18,5 @@
 - Lecture d'une photo HEIC de l'iPhone dans l'outil « À ton poignet ».
 
 ## Limites connues
-- Suunto bloque l'accès automatique à son site : ses 3 montres ont un schéma à l'échelle, signalé comme tel, à la place des photos. Leurs caractéristiques viennent d'extraits de recherche.
+- Suunto bloque l'accès automatique à son site : ses 4 montres ont un schéma à l'échelle, signalé comme tel, à la place des photos. Leurs caractéristiques viennent d'extraits de recherche.
 - Curseur avant/après : échelle approchée, à 1 ou 2 mm près.

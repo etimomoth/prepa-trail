@@ -129,3 +129,9 @@ details.panel{display:block}.rk .th{overflow:hidden}
 @media(orientation:landscape) and (max-height:500px){.slide .body{max-width:43%}.slide .pic:has(.photo){inset:0 0 0 46%;height:100%}.trio{left:47%}.hero h1,.hero .txt>p{max-width:44%}}
 .n4 .cv span{font-size:13px;overflow-wrap:normal;word-break:normal;font-stretch:100%}
 @media(max-width:389px){.n4 .cv{gap:4px}.n4 .cv span{font-size:12.5px}.n4 .cv span:before{margin-right:2px;font-size:11px}}
+
+/* finale à trois */
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tri>a{display:grid;justify-items:center;align-content:start;gap:3px;text-align:center;color:inherit;text-decoration:none;background:var(--bg2);border-radius:20px;padding:8px 6px 14px;border:1px solid transparent}.tri>a.win{border-color:var(--blue)}.tri .thumb{width:100%;height:clamp(140px,38vw,300px);margin-bottom:8px;border-radius:14px}.tri b{font-size:15px;line-height:1.2;min-height:2.4em;display:grid;align-items:center}.tri .sc{font-size:26px}
+.finh{position:sticky;top:var(--st);z-index:5;background:var(--bg);padding:10px 0;text-align:center;font-size:14px}.fin{gap:0}.fin>h2+p{margin:8px 0 6px}
+.out{--c:var(--red)}.call .dim{color:#55585f}
+.fin .cv .c{display:table;margin:3px auto 0!important}

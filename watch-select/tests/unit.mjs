@@ -12,7 +12,8 @@ t('notes entre 0 et 10', () => M.WATCHES.forEach(w => { const s = M.scoreWatch(w
 t('inconnu ≠ zéro, mais baisse la confiance', () => { const w = M.byId('race'), x = { ...w, n: { ...w.n, hr: { v: null, c: 'U', s: [] } } }, a = M.scoreWatch(w), b = M.scoreWatch(x); assert(b.axes.sport.n > a.axes.sport.n); assert(b.conf.sport < a.conf.sport); });
 t('géométrie : 1,4 po = 35,56 mm', () => assert(Math.abs(M.geo(M.byId('fr965')).diam - 35.56) < .01));
 t('la référence ne diffère pas d\'elle-même', () => M.ATTRS.forEach(a => assert(['eq', 'na', 'neutral'].includes(M.diff(a, M.REF)))));
-t('statut budgétaire', () => M.CATALOG.forEach(w => assert.equal(M.status(w), w.price <= 400 ? 'ok' : 'watch')));
+t('statut budgétaire', () => M.CATALOG.forEach(w => assert.equal(M.status(w), w.price <= 400 ? 'ok' : w.watch ? 'watch' : 'out')));
 t('duels et hors budget valides', () => { M.DUELS.forEach(x => assert(M.byId(x[0]) && M.byId(x[1]))); M.OUT.forEach(o => assert(M.SRC[o[4]])); });
+t('finale : la Pace 4 Pro devance la 965 et la Race 2', () => { const r = M.ranking(M.DEFAULT_W, {}, { list: ['race2', 'pace4pro', 'fr965'].map(M.byId) }); assert.deepEqual(r.map(x => x.w.id), ['pace4pro', 'fr965', 'race2']); });
 t('recommandation cohérente avec le calcul', () => { const r = M.ranking(M.DEFAULT_W); assert.equal(r[0].w.id, 'pace4pro'); assert.equal(r.filter(x => M.status(x.w) === 'ok')[0].w.id, 'venu4s'); const v = r.find(x => x.w.id === 'venu4').t; assert(r.filter(x => M.status(x.w) === 'ok').every(x => x.t < v)); });
 console.log(n + ' tests unitaires réussis');

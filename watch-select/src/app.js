@@ -1,10 +1,10 @@
 /* PRÉFÉRENCES, ÉTAT, INTERACTIONS */
 const store = { ok: true, get() { try { return JSON.parse(localStorage.getItem('watch-select') || '{}'); } catch { this.ok = false; return {}; } }, set(v) { try { localStorage.setItem('watch-select', JSON.stringify(v)); } catch { if (this.ok) { this.ok = false; toast('Enregistrement impossible dans ce navigateur'); } } } };
-const FD = { brand: 'Toutes', price: 480, inch: 1.2, d: 49, w: 70, r: 0, sort: 'score' };
+const FD = { brand: 'Toutes', price: 480, inch: 1.2, d: 49, w: 80, r: 0, sort: 'score' };
 const saved = store.get(), known = a => (Array.isArray(a) ? a : []).filter(i => byId(i));
 const okW = w => w && AX.every(a => Number.isFinite(w[a])) && AX.reduce((s, a) => s + w[a], 0) === 100;
 const state = { fav: known(saved.fav), cmp: known(saved.cmp).slice(0, 4), look: saved.look && typeof saved.look === 'object' ? saved.look : {}, w: okW(saved.w) ? saved.w : { ...DEFAULT_W }, prof: PROFILES[saved.prof] ? saved.prof : okW(saved.w) ? '' : 'moi',
-  f: { ...FD }, fopen: false, mode: 'all', nosec: false, closed: [], lab: ['fr255', 'venu4'], wrist: { t: 170, l: 58, d: 45, id: '', ...(saved.wrist || {}) }, rall: true, sall: false };
+  f: { ...FD }, fopen: false, mode: 'all', nosec: false, closed: [], lab: ['fr255', 'venu4'], wrist: { t: 170, l: 58, d: 45, id: '', ...(saved.wrist || {}) }, rall: true, sall: false, tp: 'moi' };
 if (state.cmp.length < 2) state.cmp = ['fr255', 'venu4'];
 const save = () => store.set({ fav: state.fav, cmp: state.cmp, look: state.look, w: state.w, prof: state.prof, wrist: state.wrist });
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -13,7 +13,7 @@ let tt; function toast(m) { const t = $('#toast'); t.textContent = m; t.classLis
 
 /* navigation par ancre */
 const TABS = [['accueil', 'Accueil', 'home'], ['montres', 'Montres', 'watch'], ['comparer', 'Comparer', 'cmp'], ['classement', 'Classement', 'rank'], ['favoris', 'Favoris', 'fav']];
-const parent = { reference: 'accueil', univers: 'accueil', ecrans: 'montres', poignet: 'montres', scenarios: 'comparer', offres: 'montres', fiche: 'montres', duels: 'comparer', upgrade: 'classement', verdict: 'classement', methode: 'classement' };
+const parent = { finale: 'accueil', reference: 'accueil', univers: 'accueil', ecrans: 'montres', poignet: 'montres', scenarios: 'comparer', offres: 'montres', fiche: 'montres', duels: 'comparer', upgrade: 'classement', verdict: 'classement', methode: 'classement' };
 let cur = ''; const pos = {};
 function route() { let h = location.hash.slice(1) || 'accueil'; if (h.startsWith('m-') && byId(h.slice(2)) && h !== 'm-fr255') return ['fiche', byId(h.slice(2)), h]; if (h === 'm-fr255') h = 'reference'; return V_[h] && h !== 'fiche' ? [h, null, h] : ['accueil', null, 'accueil']; }
 function tabs(v) { $('nav.tab').innerHTML = TABS.map(([id, l, i]) => `<a href="#${id}" ${(parent[v] || v) === id ? 'aria-current="page"' : ''}>${ic(i)}<span>${l}</span>${id === 'comparer' && state.cmp.length ? `<b>${state.cmp.length}</b>` : id === 'favoris' && state.fav.length ? `<b>${state.fav.length}</b>` : ''}</a>`).join(''); }
@@ -41,7 +41,7 @@ function mount(v, arg) {
 }
 function filtered() { const f = state.f; return CATALOG.filter(w => (f.brand === 'Toutes' || w.brand === f.brand) && w.price <= f.price && w.inch.v >= f.inch - .001 && w.d.v <= f.d && w.w.v <= f.w && scoreWatch(w).axes.recup.n >= f.r && (!f.saph || w.glass.v === 'Saphir') && (!f.maps || w.maps.v > 0) && (!f.music || w.music.v) && (!f.pay || w.pay.v) && (!f.noreg || !majorSportLoss(w))).map(w => ({ w, t: scoreOf(w).t })).sort((a, b) => f.sort === 'price' ? a.w.price - b.w.price : f.sort === 'w' ? a.w.w.v - b.w.w.v : f.sort === 'inch' ? b.w.inch.v - a.w.inch.v : b.t - a.t).map(x => x.w); }
 function shop() { const l = filtered(); $('#fcount').textContent = l.length > 1 ? l.length + ' montres' : l.length + ' montre'; const ok = l.filter(w => status(w) === 'ok'), wa = l.filter(w => status(w) !== 'ok');
-  $('#shop').innerHTML = l.length ? (ok.length ? `<h2 style="grid-column:1/-1;margin-top:10px">Dans ton budget</h2>${ok.map((w, i) => card(w, !i)).join('')}` : '') + (wa.length ? `<h2 style="grid-column:1/-1;margin-top:26px">À surveiller en promotion</h2>${wa.map(w => card(w)).join('')}` : '') : `<div class="empty"><h2>Aucune montre ne passe ces filtres</h2><button class="btn" data-act="freset">Réinitialiser</button></div>`; }
+  $('#shop').innerHTML = l.length ? (ok.length ? `<h2 style="grid-column:1/-1;margin-top:10px">Dans ton budget</h2>${ok.map((w, i) => card(w, !i)).join('')}` : '') + (wa.length ? `<h2 style="grid-column:1/-1;margin-top:26px">Au-dessus de 400 €</h2>${wa.map(w => card(w)).join('')}` : '') : `<div class="empty"><h2>Aucune montre ne passe ces filtres</h2><button class="btn" data-act="freset">Réinitialiser</button></div>`; }
 function ranks(first) {
   const p = PROFILES[state.prof], opt = { boost: p && p[2], value: p && p[3], list: state.rall ? CATALOG : eligible() }, r = ranking(state.w, state.look, opt), ol = $('#rk'), old = {};
   $$('li', ol).forEach(li => old[li.dataset.id] = li.offsetTop);
@@ -68,7 +68,7 @@ let purl; function photo(file) { if (!file) return; if (!file.type.startsWith('i
 
 /* présentation plein écran */
 function present() {
-  const pic = (w, o) => `${photosOf(w).length ? '' : '<span class="cap">Schéma à l\'échelle</span>'}<div class="pic">${visual(w, o)}</div>`, top = ranking(state.w, state.look, { list: eligible() }).slice(0, 5), star = { Garmin: 'venu4', Suunto: 'race', COROS: 'pace4pro', Polar: 'grit' };
+  const pic = (w, o) => `${photosOf(w).length ? '' : '<span class="cap">Schéma à l\'échelle</span>'}<div class="pic">${visual(w, o)}</div>`, top = ranking(state.w, state.look, { list: eligible() }).slice(0, 5), star = { Garmin: 'venu4', Suunto: 'race2', COROS: 'pace4pro', Polar: 'grit' };
   const S = [`${pic(REF)}<div class="body"><h2>Tu pars d'ici.</h2><p>Forerunner 255. Excellente pour courir, moins à l'aise avec une chemise.</p></div>`,
     ...Object.entries(BRANDS).map(([n, b]) => [`${pic(byId(star[n]), { cote: false })}<div class="body"><h1>${n}</h1><p class="verd">${b.word}</p><p class="dim">${b.ideal}</p></div>`, b.color]),
     ...top.map((r, i) => `${pic(r.w)}<div class="body"><span class="dim">${i ? `${i + 1}e sous 400 €` : 'En tête sous 400 €'}</span><h2>${r.w.name}</h2><p>${r.w.verdict}</p><div class="row sp"><b class="num" style="font-size:22px">${euro(r.w.price)}</b><span class="sc num">${fr(r.t, 1)}<small> / 10</small></span></div><a class="btn ghost s" href="#m-${r.w.id}" style="justify-self:start">Voir la fiche</a></div>`),
@@ -95,6 +95,7 @@ const ACT = {
   cmode(b) { state.mode = b.dataset.k; render(true); }, cnosec() { state.nosec = !state.nosec; render(true); }, why(b) { const p = b.nextElementSibling; p.hidden = !p.hidden; b.setAttribute('aria-expanded', !p.hidden); },
   vsref(b, e) { e.preventDefault(); state.cmp = ['fr255', b.dataset.id]; save(); location.hash = 'comparer'; }, duo(b) { state.cmp = [b.dataset.a, b.dataset.b]; save(); location.hash = 'comparer'; }, cfav() { state.cmp = state.fav.slice(0, 4); save(); location.hash = 'comparer'; },
   lab(b) { state.lab = ['fr255', b.dataset.id]; }, sall(b) { state.sall = !!b.dataset.v; render(true); }, noreg2() { state.f.noreg2 = !state.f.noreg2; render(true); }, rall(b) { state.rall = !!b.dataset.v; $$('[data-act=rall]').forEach(x => x.setAttribute('aria-pressed', x === b)); ranks(); },
+  tprof(b) { state.tp = b.dataset.k; render(true); }, tcmp() { state.cmp = ['fr255', ...TRIO]; save(); location.hash = 'comparer'; },
   prof(b) { state.prof = b.dataset.k; state.w = { ...PROFILES[state.prof][1] }; $$('[data-act=prof]').forEach(x => x.setAttribute('aria-pressed', x === b)); sliders(); ranks(); save(); },
   wsize(b) { state.wrist.d = +b.dataset.d; state.wrist.id = ''; $('#w-w').value = ''; setR('w-d', state.wrist.d, fr(state.wrist.d, 1) + ' mm'); wrist(); save(); }, pclear() { if (purl) URL.revokeObjectURL(purl); purl = null; $('#pstage').innerHTML = ''; $('#pfile').value = ''; },
   wipe() { try { localStorage.removeItem('watch-select'); } catch {} Object.assign(state, { fav: [], cmp: ['fr255', 'venu4'], look: {}, w: { ...DEFAULT_W }, prof: 'moi', wrist: { t: 170, l: 58, d: 45, id: '' } }); render(true); toast('Réglages effacés'); }

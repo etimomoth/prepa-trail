@@ -1,6 +1,6 @@
 /* VUES — chaque fonction renvoie du HTML ; les réglages vivent dans state (app.js) */
 const euro = p => fr(p, p % 1 ? 2 : 0) + ' €';
-const ST = { ok: 'Dans le budget', watch: 'À surveiller', ref: 'Ta montre' };
+const ST = { ok: 'Dans le budget', watch: 'À surveiller', out: 'Hors budget', ref: 'Ta montre' };
 const tag = w => `<span class="tag ${status(w)}">${ST[status(w)]}</span>`;
 const conf = c => ({ O: '<span class="c O" title="Page du fabricant">officiel</span>', V: '<span class="c V" title="Non recoupé pendant la recherche">à vérifier</span>', S: '<span class="c">avis</span>' })[c] || '';
 const srcLinks = ids => (ids || []).map(i => `<a href="${SRC[i].u}" target="_blank" rel="noopener">${esc(SRC[i].t)}</a>`).join(', ');
@@ -17,12 +17,27 @@ const V_ = {
   accueil() {
     const top = ranking(state.w, state.look).slice(0, 3);
     return `<section class="hero"><div class="brand"><b>WATCH SELECT</b><span class="sm dim">Find your next upgrade.</span></div>
-    <div class="trio" aria-hidden="true">${visual(byId(photosOf(byId('venu4')).length ? 'venu4' : 'races'), { cls: 'b', cote: false })}${visual(byId('fr965'), { cls: 'c', cote: false })}${visual(byId('pace4pro'), { cls: 'a', cote: false, on: true })}</div>
+    <div class="trio" aria-hidden="true">${visual(byId('fr965'), { cls: 'b', cote: false })}${visual(byId('pace4pro'), { cls: 'a', cote: false, on: true })}</div>
     <div class="txt wrap"><h1>Quelle sera ta prochaine montre ?</h1><p>4 marques. Un budget de 400 €. Une véritable montée en gamme.</p>
-    <div class="row"><button class="btn" data-act="present">Commencer l'expérience</button><a class="btn ghost" href="#montres">Explorer</a></div>
+    <div class="row"><a class="btn" href="#finale">Voir la finale</a><button class="btn ghost" data-act="present">Présentation</button></div>
     <dl class="facts"><div><dt>Analysées</dt><dd class="num" data-count="${CATALOG.length}">${CATALOG.length}</dd></div><div><dt>Budget</dt><dd class="num">400 €</dd></div><div><dt>Actuelle</dt><dd>FR 255</dd></div><div><dt>Mise à jour</dt><dd class="num">25.12.26</dd></div></dl></div></section>
     <div class="wrap"><section class="sec"><h2>En tête avec tes critères</h2><ol class="rk">${top.map((r, i) => rankRow(r, i)).join('')}</ol><p class="sm dim">Note sur 10, avec tes coefficients actuels. « À surveiller » : au-dessus de 400 € au dernier relevé.</p></section>
     <section class="sec"><h2>Le parcours</h2><div class="chap">${CHAP.map(c => `<a href="#${c[0]}"><b>${c[1]}</b><span>${c[2]}</span>${ic('next')}</a>`).join('')}</div></section>${schemaNote()}</div>`;
+  },
+
+  /* Trois finalistes. Tout est calculé, sauf l'avis final, écrit pour les coefficients de départ. */
+  finale() {
+    const [, W, boost] = PROFILES[state.tp], r = ranking(W, state.look, { boost, list: TRIO.map(byId) }), ws = TRIO.map(byId), R_ = Object.fromEntries(r.map((x, i) => [x.w.id, { ...x, i }]));
+    const rows = ['d', 't', 'w', 'bezel', 'glass', 'inch', 'nits', 'hr', 'gps', 'train', 'maps', 'dual', 'days', 'aod', 'pay', 'music', 'call', 'ready'].map(id => ATTRS.find(a => a.id === id));
+    const best = a => { if (!a.better) return ws.map(() => 'neutral'); const x = ws.map(w => { const v = a.get(w).v; return v == null ? null : (a.num || (y => y))(v) * a.better; }), m = Math.max(...x.filter(v => v != null)), ok = x.map(v => v != null && m - v <= a.tol); return ok.every(Boolean) ? ws.map(() => 'eq') : x.map((v, i) => v == null ? 'na' : ok[i] ? 'up' : 'neutral'); };
+    return `${head('La finale', 'Trois montres, une place à ton poignet. Aucune ne passe sous 400 € au dernier relevé.')}<div class="wrap">
+    <div class="tri">${ws.map(w => { const x = R_[w.id]; return `<a href="#m-${w.id}" class="${x.i ? '' : 'win'}"><div class="thumb">${visual(w, { cote: false })}</div><b>${w.name}</b><span class="sc num">${fr(x.t, 1)}</span><span class="num">${euro(w.price)}</span><span class="sm dim num">+${fr(w.price - BUDGET)} €</span></a>`; }).join('')}</div>${ws.every(w => photosOf(w).length) || !CATALOG.some(w => photosOf(w).length) ? '' : '<p class="sm dim" style="margin-top:10px">Race 2 : schéma à l\'échelle, pas une photo. Suunto bloque l\'accès automatique à son site. Écart affiché par rapport à ton budget de 400 €.</p>'}
+    <section class="sec"><div class="call"><h2>Prends la Pace 4 Pro.</h2><p>Lunette titane, verre saphir, 51 g et l'écran le plus lumineux des trois. C'est aussi la moins chère au dernier relevé : 449 €, soit 49 € au-dessus de ton plafond.</p><p><b>Ce que tu perds :</b> Garmin Pay et Garmin Connect, donc le suivi de ton historique au même endroit. Tu ne gagnes pas le recalcul d'itinéraire au poignet, réservé à la 965.</p><p><b>Choisis la 965</b> si la course passe avant tout : en priorité running, elle fait jeu égal. Ou si tu paies souvent avec ta montre ou si tu veux rester chez Garmin. Vise 429 € ou moins : elle est déjà descendue à 419 €.</p><p><b>Écarte la Race 2</b> pour ton usage : 76 g, ni paiement ni musique, à 474 €. Ses 55 h de GPS ne servent qu'en ultra.</p><p class="sm dim">À strictement 400 €, aucune des trois ne convient : voir <a href="#verdict">le verdict général</a>.</p></div></section>
+    <section class="sec"><h2>Selon ta priorité</h2><div class="chips">${['moi', 'eleg', 'run', 'trail'].map(k => `<button class="chip" data-act="tprof" data-k="${k}" aria-pressed="${state.tp === k}">${PROFILES[k][0]}</button>`).join('')}</div>
+    <ol class="rk">${r.map((x, i) => `<li><span class="pos num">${i + 1}</span><a class="th" href="#m-${x.w.id}" tabindex="-1" aria-hidden="true">${visual(x.w, { cote: false })}</a><div><a href="#m-${x.w.id}">${x.w.name}</a>${bar(x.t, i ? '#6f7680' : 'var(--blue)')}</div><span class="sc num">${fr(x.t, 1)}</span></li>`).join('')}</ol>
+    ${AX.map(a => { const m = Math.max(...ws.map(w => R_[w.id].sc.axes[a].n)); return `<div style="display:grid;gap:8px;padding-top:12px"><h3>${AXES[a].name}</h3>${ws.map(w => { const n = R_[w.id].sc.axes[a].n; return `<div style="display:grid;grid-template-columns:118px 1fr 34px;gap:10px;align-items:center;font-size:15px"><span>${w.name}</span>${bar(n, n === m ? 'var(--blue)' : '#6f7680')}<b class="num">${fr(n, 1)}</b></div>`; }).join('')}</div>`; }).join('')}</section>
+    <section class="sec n3 fin" style="--n:3"><h2>Critère par critère</h2><p class="sm dim">En vert, la meilleure des trois. Signe égal : pas d'écart qui compte.</p><div class="cv finh">${ws.map(w => `<b>${w.name}</b>`).join('')}</div>${rows.map(a => { const k = best(a); return `<div class="ca"><button data-act="why" aria-expanded="false">${a.g === 'Écran' && a.id === 'inch' ? "Diamètre de l'écran" : a.id === 'd' ? 'Diamètre du boîtier' : a.id === 'days' ? 'Autonomie, usage courant' : a.id === 'aod' ? 'Autonomie, écran toujours allumé' : a.id === 'dual' ? 'Autonomie, GPS double fréquence' : a.id === 'hr' ? 'Précision du cardio, sur 10' : a.id === 'gps' ? 'Précision du GPS, sur 10' : a.label}</button><p hidden>${a.why}${ws.some(w => a.get(w).s.length) ? ' Sources : ' + srcLinks([...new Set(ws.flatMap(w => a.get(w).s))]) + '.' : ''}</p><div class="cv num">${ws.map((w, i) => { const x = a.get(w); return `<span class="${k[i]}">${x.v == null ? 'Inconnu' : a.fmt(x.v)}${x.c === 'V' ? '<span class="c V">à vérifier</span>' : ''}</span>`; }).join('')}</div></div>`; }).join('')}</section>
+    <button class="btn" data-act="tcmp" style="margin-top:22px">Tout comparer avec ma 255</button>${nextTo('finale')}</div>`;
   },
 
   reference() {
@@ -38,7 +53,7 @@ const V_ = {
   },
 
   univers() {
-    const star = { Garmin: 'venu4', Suunto: 'race', COROS: 'pace4pro', Polar: 'grit' };
+    const star = { Garmin: 'venu4', Suunto: 'race2', COROS: 'pace4pro', Polar: 'grit' };
     return `${head('Les quatre univers', 'Fais glisser pour passer de l\'un à l\'autre.')}<div class="chips wrap" style="margin-inline:auto;padding-bottom:14px">${Object.keys(BRANDS).map((b, i) => `<button class="chip" data-act="goto" data-snap-id="b" data-i="${i}" aria-pressed="${!i}">${b}</button>`).join('')}</div>
     <div class="snap" data-snap="b">${Object.entries(BRANDS).map(([n, b]) => `<article class="brandp" style="--b:${b.color}"><div class="big">${n}</div><p class="verd">${b.word}</p><div class="pic">${visual(byId(star[n]), { cote: false })}${noPhoto(byId(star[n]))}</div>
       <p>${b.philo}</p><ul class="spec"><li><span>Style</span><span>${b.look}</span></li><li><span>Place</span><span>${b.pos}</span></li><li><span>Application</span><span>${b.app}</span></li></ul>
@@ -49,7 +64,7 @@ const V_ = {
   montres() { return `${head('Le showroom', 'Touche une montre pour voir sa galerie, ses gains et ses pertes face à ta 255.')}<div class="wrap" style="display:grid;gap:18px">
     <div class="chips" role="group" aria-label="Marque">${['Toutes', ...Object.keys(BRANDS)].map(b => `<button class="chip" data-act="fbrand" data-b="${b}" aria-pressed="${state.f.brand === b}">${b}</button>`).join('')}</div>
     <details class="panel" style="padding-block:4px" ${state.fopen ? 'open' : ''} id="fpanel"><summary>Filtres <span class="dim sm" id="fcount" style="margin-left:auto"></span></summary><div style="display:grid;gap:14px;padding-bottom:14px">
-      ${range('f-price', 'Prix maximum', state.f.price, 250, 480, 10, euro(state.f.price))}${range('f-inch', "Écran d'au moins", state.f.inch, 1.2, 1.47, .01, fr(state.f.inch, 2) + ' po')}${range('f-d', "Boîtier d'au plus", state.f.d, 41, 49, .5, fr(state.f.d, 1) + ' mm')}${range('f-w', "Poids d'au plus", state.f.w, 40, 70, 1, state.f.w + ' g')}${range('f-r', 'Récupération, note minimale', state.f.r, 0, 9, .5, fr(state.f.r, 1))}
+      ${range('f-price', 'Prix maximum', state.f.price, 250, 480, 10, euro(state.f.price))}${range('f-inch', "Écran d'au moins", state.f.inch, 1.2, 1.5, .01, fr(state.f.inch, 2) + ' po')}${range('f-d', "Boîtier d'au plus", state.f.d, 41, 49, .5, fr(state.f.d, 1) + ' mm')}${range('f-w', "Poids d'au plus", state.f.w, 40, 80, 1, state.f.w + ' g')}${range('f-r', 'Récupération, note minimale', state.f.r, 0, 9, .5, fr(state.f.r, 1))}
       <div class="row">${[['saph', 'Verre saphir'], ['maps', 'Cartes'], ['music', 'Musique'], ['pay', 'Paiement'], ['noreg', 'Sans régression sportive majeure']].map(([k, l]) => `<button class="chip" data-act="fbool" data-k="${k}" aria-pressed="${!!state.f[k]}">${l}</button>`).join('')}</div>
       <label class="r" for="f-sort"><span>Trier par</span><select id="f-sort">${[['score', 'Ta note'], ['price', 'Prix croissant'], ['w', 'Poids croissant'], ['inch', 'Taille d\'écran']].map(([k, l]) => `<option value="${k}" ${state.f.sort === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
       <div class="row sp"><span class="sm dim">Prix du neuf uniquement.</span><button class="btn ghost s" data-act="freset">Réinitialiser</button></div></div></details>
